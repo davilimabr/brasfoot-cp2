@@ -1,3 +1,15 @@
+## 2026-03-30 - US-010
+- Fixed malformed multi-stage back/Dockerfile: removed redundant intermediate aspnet stage; final stage now correctly uses `aspnet:9.0` (not `sdk:9.0`) for a smaller production image
+- Added `http://localhost` (without port) to CORS AllowedOrigins in appsettings.json so browsers accessing the Docker frontend at port 80 can reach the API
+- Added `.dockerignore` to both `back/` (excludes bin/, obj/) and `front/` (excludes node_modules/, dist/, .angular/) to speed up Docker build context
+- Files changed: `brasfoot-web/back/Dockerfile`, `brasfoot-web/back/BrasFoot.API/appsettings.json`, `brasfoot-web/back/.dockerignore`, `brasfoot-web/front/.dockerignore`
+- **Learnings for future iterations:**
+  - Docker multi-stage: use `aspnet:9.0` (not `sdk:9.0`) for the runtime stage; sdk is ~3x larger and unnecessary at runtime
+  - CORS: browsers strip the default port from Origin header (`http://localhost:80` → `http://localhost`); both forms should be listed in AllowedOrigins
+  - `.dockerignore` is critical for fast builds: front node_modules alone is hundreds of MB
+  - `docker compose up --build` from `brasfoot-web/` starts db (SQL Server), api (.NET 9), and front (nginx) services
+---
+
 ## Codebase Patterns
 - Angular CLI 21 available via `npx @angular/cli` (no dotnet CLI in environment)
 - .NET project files created manually (no dotnet CLI); solution structure: Domain → Infrastructure → API

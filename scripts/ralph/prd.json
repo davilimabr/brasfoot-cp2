@@ -60,7 +60,7 @@
       "id": "US-010",
       "title": "Containerização com Docker Compose",
       "priority": 10,
-      "passes": false
+      "passes": true
     }
   ]
 }
