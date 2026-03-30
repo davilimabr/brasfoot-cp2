@@ -10,6 +10,7 @@
 - Docker: use `mcr.microsoft.com/dotnet/sdk:9.0` for build, `aspnet:9.0` for runtime
 - AppDbContext uses `db.Database.Migrate()` in Program.cs for auto-migration on startup; seeder called right after
 - SignalR CORS requires `.AllowCredentials()` alongside `AllowAnyHeader/Method`
+- `@microsoft/signalr` must be added via `npm install @microsoft/signalr --save` for Angular SignalR client
 - EF Core migrations must be created manually (3 files: InitialCreate.cs, InitialCreate.Designer.cs, AppDbContextModelSnapshot.cs); timestamp format: YYYYMMDDHHmmss
 - DbSeeder.cs in Infrastructure/Data guards with `db.Teams.Any()` check; saves players in batch before specs (IDs needed)
 - SignalR hub at `/hubs/match`; client calls `SimularPartida(matchId)`, receives `EventoPartida` and `PartidaFinalizada` events
@@ -124,4 +125,21 @@ Started: Mon Mar 30 09:38:39 PDT 2026
   - Next match detection: filter by teamId (casa or fora) AND golsTimeCasa === 0 AND golsTimeFora === 0 (unplayed matches have both goals at 0)
   - CommonModule is still needed in standalone components when using Angular pipes (async, etc.)
   - API field names come back camelCase from .NET (e.g. `timeCasaId`, `golsTimeCasa`, `nomeTecnico`) — TypeScript interfaces must match
+---
+
+## 2026-03-30 - US-008
+- Created `src/app/pages/simulacao/` component with SignalR-powered live match simulation
+- Installed `@microsoft/signalr` package (added to package.json dependencies)
+- Component connects to `/hubs/match`, calls `SimularPartida(matchId)`, receives `EventoPartida` and `PartidaFinalizada` events
+- UI: live scoreboard with animated progress bar (0–90'), goal event feed (newest first), result banner, error handling
+- Added `/simulacao/:id` lazy route to `app.routes.ts`
+- Build verified: `simulacao-component` lazy chunk generated (137.48 kB including SignalR client)
+- Files changed: `pages/simulacao/*` (new), `app.routes.ts`, `package.json`, `package-lock.json`
+- **Learnings for future iterations:**
+  - `@microsoft/signalr` not in default Angular project — must `npm install @microsoft/signalr --save`
+  - Import as `import * as signalR from '@microsoft/signalr'` for TypeScript compatibility
+  - SignalR event property names on client must match C# property casing (e.g. `minuto`, `tipo`, `time`, `jogador` — camelCase from JSON serialization)
+  - Use `history.state` in Angular component to read navigation extras passed via `router.navigate([...], { state: {...} })`
+  - For live UI, `signal.update()` is preferred over `signal.set()` when building on previous value (e.g., prepending to events array)
+  - Manual browser verification needed (no browser tools configured)
 ---

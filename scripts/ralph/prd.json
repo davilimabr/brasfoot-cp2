@@ -48,7 +48,7 @@
       "id": "US-008",
       "title": "Tela de Simulação da Partida",
       "priority": 8,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-009",
