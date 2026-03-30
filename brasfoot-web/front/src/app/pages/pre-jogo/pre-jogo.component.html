@@ -1,0 +1,136 @@
+<div class="page-container">
+  <div class="field-bg"></div>
+
+  <div class="content">
+    <header class="page-header">
+      <button class="btn-back" (click)="goBack()">← Voltar</button>
+      <div class="header-title">
+        <span class="header-icon">⚽</span>
+        <span>Pré-Jogo</span>
+      </div>
+    </header>
+
+    @if (loading()) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Carregando...</p>
+      </div>
+    } @else if (error()) {
+      <div class="error-message">
+        <p>{{ error() }}</p>
+      </div>
+    } @else if (team()) {
+      <div class="dashboard">
+
+        <!-- Team Hero -->
+        <div class="team-hero card">
+          <div class="team-name">{{ team()!.nome }}</div>
+          <div class="coach-name">Técnico: {{ nomeTecnico() || team()!.nomeTecnico }}</div>
+        </div>
+
+        <!-- Stats -->
+        @if (team()!.stats) {
+          <div class="stats-section card">
+            <h2 class="section-title">Desempenho</h2>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-value accent">{{ team()!.stats!.pontos }}</div>
+                <div class="stat-label">Pontos</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">{{ team()!.stats!.partidasJogadas }}</div>
+                <div class="stat-label">Jogos</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value green">{{ team()!.stats!.vitorias }}</div>
+                <div class="stat-label">Vitórias</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value yellow">{{ team()!.stats!.empates }}</div>
+                <div class="stat-label">Empates</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value red">{{ team()!.stats!.derrotas }}</div>
+                <div class="stat-label">Derrotas</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">{{ team()!.stats!.golsPro }}/{{ team()!.stats!.golsContra }}</div>
+                <div class="stat-label">Gols P/C</div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Next Match -->
+        @if (nextMatch()) {
+          <div class="next-match card">
+            <h2 class="section-title">Próxima Partida</h2>
+            <div class="match-info">
+              <div class="rodada-badge">Rodada {{ nextMatch()!.rodada }}</div>
+              <div class="matchup">
+                <span class="team-home">{{ nextMatch()!.timeCasaNome }}</span>
+                <span class="vs">VS</span>
+                <span class="team-away">{{ nextMatch()!.timeForaNome }}</span>
+              </div>
+            </div>
+            <button class="btn-play" (click)="playMatch()">
+              Jogar Partida →
+            </button>
+          </div>
+        } @else {
+          <div class="no-match card">
+            <p>Nenhuma partida agendada para este time.</p>
+          </div>
+        }
+
+        <!-- Players -->
+        <div class="players-section card">
+          <h2 class="section-title">Elenco Titular</h2>
+          <div class="players-table">
+            <div class="table-header">
+              <span>Jogador</span>
+              <span>Pos</span>
+              <span>ATQ</span>
+              <span>DEF</span>
+              <span>Gols</span>
+            </div>
+            @for (player of starters(); track player.id) {
+              <div class="table-row">
+                <span class="player-name">{{ player.nome }}</span>
+                <span class="pos-badge">{{ posicaoLabel(player.spec?.posicao ?? '') }}</span>
+                <span>{{ player.spec?.ataque ?? '-' }}</span>
+                <span>{{ player.spec?.defesa ?? '-' }}</span>
+                <span class="goals">{{ player.spec?.gols ?? 0 }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        @if (reserves().length > 0) {
+          <div class="players-section card">
+            <h2 class="section-title">Reservas</h2>
+            <div class="players-table">
+              <div class="table-header">
+                <span>Jogador</span>
+                <span>Pos</span>
+                <span>ATQ</span>
+                <span>DEF</span>
+                <span>Gols</span>
+              </div>
+              @for (player of reserves(); track player.id) {
+                <div class="table-row">
+                  <span class="player-name">{{ player.nome }}</span>
+                  <span class="pos-badge">{{ posicaoLabel(player.spec?.posicao ?? '') }}</span>
+                  <span>{{ player.spec?.ataque ?? '-' }}</span>
+                  <span>{{ player.spec?.defesa ?? '-' }}</span>
+                  <span class="goals">{{ player.spec?.gols ?? 0 }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+      </div>
+    }
+  </div>
+</div>
