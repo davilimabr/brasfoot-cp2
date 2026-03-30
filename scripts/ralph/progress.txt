@@ -56,6 +56,21 @@
   - `_db.Matches` DbSet available in AppDbContext; includes `TimeCasaId`/`TimeForaId` FK columns
 ---
 
+## 2026-03-30 - US-009
+- Created `StandingDto` interface in `match.model.ts`
+- Added `getStandings()` method to `MatchService`
+- Created `ClassificacaoComponent` (ts, html, scss) at `pages/classificacao/`
+- Component shows two tabs: "Classificação" (standings table) and "Histórico de Partidas" (match results)
+- Standings table shows: pos (gold/silver/bronze badges), team, PTS, PJ, V, E, D, GP, GC, SG (with +/- coloring)
+- History lists played matches sorted by descending rodada, with winner highlighted
+- Added route `/classificacao` in `app.routes.ts`
+- Added "Ver Classificação" button on menu screen and "🏆 Classificação" nav button on simulacao screen (post-match)
+- **Learnings for future iterations:**
+  - Angular build (`npx @angular/cli build --configuration development`) is a reliable typecheck substitute
+  - Filter matches with `golsTimeCasa !== 0 || golsTimeFora !== 0` to show only played matches (unplayed have 0-0)
+  - `forkJoin` could simplify dual HTTP calls but parallel subscribe with counter pattern also works
+---
+
 # Ralph Progress Log
 Started: Mon Mar 30 09:38:39 PDT 2026
 ---

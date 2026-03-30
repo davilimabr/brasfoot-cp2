@@ -54,7 +54,7 @@
       "id": "US-009",
       "title": "Tela de Classificação e Histórico",
       "priority": 9,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-010",
