@@ -1,7 +1,7 @@
 ## Codebase Patterns
 - Angular CLI 21 available via `npx @angular/cli` (no dotnet CLI in environment)
 - .NET project files created manually (no dotnet CLI); solution structure: Domain → Infrastructure → API
-- Angular build output: `dist/front/browser/` (Angular 21 esbuild output path)
+- Angular build output: `dist/front/` (development) or `dist/front/browser/` (production) for Angular 21 esbuild
 - proxy.conf.json must be set in angular.json `serve.options.proxyConfig` (not via CLI flag)
 - Angular standalone components: use `standalone: true` + `imports: []` array; no NgModule needed
 - Routes use `loadComponent` with dynamic import for lazy loading (e.g. `() => import('./pages/menu/menu.component').then(m => m.MenuComponent)`)
@@ -103,4 +103,25 @@ Started: Mon Mar 30 09:38:39 PDT 2026
   - Angular 21 uses new control flow syntax: `@if`, `@for (x of list; track x.id)` — no need to import CommonModule for these
   - CommonModule still needed if using async pipe or other directives; FormsModule needed for `(ngSubmit)` on forms
   - Build output is `dist/front/` (not `dist/front/browser/`) for development builds
+---
+
+## 2026-03-30 - US-007
+- Created `src/app/models/match.model.ts` with `MatchDto` interface
+- Extended `src/app/models/team.model.ts` with `TeamDetailDto`, `PlayerDto`, `PlayerSpecDto`, `TeamStatsDto` interfaces
+- Added `getTeamDetail(id)` to `team.service.ts`
+- Created `src/app/services/match.service.ts` with `getMatches()` and `getMatch(id)`
+- Created `src/app/pages/pre-jogo/` component with:
+  - Team hero banner (name + coach)
+  - Stats grid (pontos, jogos, vitórias, empates, derrotas, gols P/C)
+  - Next match card with "Jogar Partida" button (navigates to `/simulacao/:matchId`)
+  - Starters and reserves tables with position badge, attack, defense, goals
+- Updated `app.routes.ts` with `/pre-jogo/:id` lazy-loaded route
+- Build verified: `pre-jogo-component` lazy chunk generated (36.11 kB)
+- Files changed: `models/team.model.ts`, `models/match.model.ts` (new), `services/team.service.ts`, `services/match.service.ts` (new), `pages/pre-jogo/*` (new), `app.routes.ts`
+- **Learnings for future iterations:**
+  - `forkJoin` (from rxjs) is the clean way to load multiple HTTP resources in parallel before rendering
+  - `computed()` signals work well for derived state (starters/reserves from players list)
+  - Next match detection: filter by teamId (casa or fora) AND golsTimeCasa === 0 AND golsTimeFora === 0 (unplayed matches have both goals at 0)
+  - CommonModule is still needed in standalone components when using Angular pipes (async, etc.)
+  - API field names come back camelCase from .NET (e.g. `timeCasaId`, `golsTimeCasa`, `nomeTecnico`) — TypeScript interfaces must match
 ---
