@@ -25,6 +25,19 @@
   - `SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder)` and `SqlServerPropertyBuilderExtensions.UseIdentityColumn(...)` are required in EF Core 9 model descriptions for SQL Server identity columns
 ---
 
+## 2026-03-30 - US-003
+- Created DTOs: `TeamDto`, `TeamDetailDto`, `TeamStatsDto` in `BrasFoot.API/DTOs/TeamDto.cs`
+- Created DTOs: `PlayerDto`, `PlayerSpecDto` in `BrasFoot.API/DTOs/PlayerDto.cs`
+- Created `TeamsController` with endpoints: GET /api/teams, GET /api/teams/{id}, GET /api/teams/{id}/players
+- Created `PlayersController` with endpoints: GET /api/players, GET /api/players/{id}
+- Controllers use `AppDbContext` directly with EF Core `Include`/`ThenInclude` for eager loading
+- **Learnings for future iterations:**
+  - Controllers use direct DbContext injection (no separate service layer needed for read-only endpoints)
+  - EF Core `.Select()` projections handle navigation property access automatically — `.Include()` is honored but projection takes precedence
+  - `TeamDetailDto` extends `TeamDto` for clean inheritance in list vs detail responses
+  - Program.cs already has `AddControllers()` and `MapControllers()` — no changes needed there
+---
+
 # Ralph Progress Log
 Started: Mon Mar 30 09:38:39 PDT 2026
 ---
