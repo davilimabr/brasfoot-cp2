@@ -1,0 +1,66 @@
+{
+  "title": "BrasFoot CP2 — Refatoração para Angular + .NET 9",
+  "branchName": "ralph/brasfoot-web-refactor",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Setup da Infraestrutura do Projeto",
+      "priority": 1,
+      "passes": false
+    },
+    {
+      "id": "US-002",
+      "title": "Modelagem com Entity Framework Core e Migration Inicial",
+      "priority": 2,
+      "passes": false
+    },
+    {
+      "id": "US-003",
+      "title": "API REST — Endpoints de Times e Jogadores",
+      "priority": 3,
+      "passes": false
+    },
+    {
+      "id": "US-004",
+      "title": "API REST — Endpoints de Partidas e Classificação",
+      "priority": 4,
+      "passes": false
+    },
+    {
+      "id": "US-005",
+      "title": "Hub SignalR — Simulação em Tempo Real",
+      "priority": 5,
+      "passes": false
+    },
+    {
+      "id": "US-006",
+      "title": "Tela de Menu Inicial (Seleção de Time)",
+      "priority": 6,
+      "passes": false
+    },
+    {
+      "id": "US-007",
+      "title": "Tela de Pré-Jogo (Dashboard do Time)",
+      "priority": 7,
+      "passes": false
+    },
+    {
+      "id": "US-008",
+      "title": "Tela de Simulação da Partida",
+      "priority": 8,
+      "passes": false
+    },
+    {
+      "id": "US-009",
+      "title": "Tela de Classificação e Histórico",
+      "priority": 9,
+      "passes": false
+    },
+    {
+      "id": "US-010",
+      "title": "Containerização com Docker Compose",
+      "priority": 10,
+      "passes": false
+    }
+  ]
+}
