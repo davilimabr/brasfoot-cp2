@@ -11,5 +11,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/pre-jogo/pre-jogo.component').then((m) => m.PreJogoComponent)
   },
+  {
+    path: 'simulacao/:id',
+    loadComponent: () =>
+      import('./pages/simulacao/simulacao.component').then((m) => m.SimulacaoComponent)
+  },
   { path: '**', redirectTo: '' }
 ];

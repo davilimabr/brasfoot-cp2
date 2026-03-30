@@ -1,0 +1,98 @@
+<div class="page-container">
+  <div class="field-bg"></div>
+
+  <div class="content">
+    <header class="page-header">
+      @if (finalizado()) {
+        <button class="btn-back" (click)="goBack()">← Voltar ao Menu</button>
+      }
+      <div class="header-title">
+        <span class="header-icon">⚽</span>
+        <span>Simulação da Partida</span>
+      </div>
+    </header>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard card">
+      <div class="teams-row">
+        <div class="team-side home">
+          <div class="team-name">{{ timeCasaNome() || 'Time da Casa' }}</div>
+          <div class="team-label">Casa</div>
+        </div>
+        <div class="score-center">
+          <div class="score">{{ placarCasa() }} — {{ placarFora() }}</div>
+          <div class="minuto">
+            @if (simulando()) {
+              <span class="minuto-badge live">{{ minutoAtual() }}'</span>
+            } @else if (finalizado()) {
+              <span class="minuto-badge fim">FIM</span>
+            }
+          </div>
+        </div>
+        <div class="team-side away">
+          <div class="team-name">{{ timeForaNome() || 'Time Visitante' }}</div>
+          <div class="team-label">Fora</div>
+        </div>
+      </div>
+
+      @if (simulando()) {
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="(minutoAtual() / 90) * 100"></div>
+        </div>
+      }
+    </div>
+
+    <!-- Result banner -->
+    @if (finalizado() && resultado()) {
+      <div class="result-banner card" [class.vitoria]="placarCasa() !== placarFora()" [class.empate]="placarCasa() === placarFora()">
+        @if (placarCasa() > placarFora()) {
+          <div class="result-text">Vitória do {{ resultado()!.nomeTimeCasa }}!</div>
+        } @else if (placarFora() > placarCasa()) {
+          <div class="result-text">Vitória do {{ resultado()!.nomeTimeFora }}!</div>
+        } @else {
+          <div class="result-text">Empate!</div>
+        }
+      </div>
+    }
+
+    <!-- Error -->
+    @if (erro()) {
+      <div class="error-message card">
+        <p>{{ erro() }}</p>
+      </div>
+    }
+
+    <!-- Loading -->
+    @if (simulando() && minutoAtual() === 0) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Conectando ao servidor...</p>
+      </div>
+    }
+
+    <!-- Events feed -->
+    @if (eventos().length > 0) {
+      <div class="eventos-section card">
+        <h2 class="section-title">Gols da Partida</h2>
+        <div class="eventos-list">
+          @for (ev of eventos(); track ev.minuto + ev.jogador) {
+            <div class="evento-row">
+              <span class="ev-minuto">{{ ev.minuto }}'</span>
+              <span class="ev-icon">⚽</span>
+              <span class="ev-desc">
+                <span class="ev-jogador">{{ ev.jogador }}</span>
+                <span class="ev-time">{{ ev.time }}</span>
+              </span>
+              <span class="ev-placar">{{ ev.placarCasa }}–{{ ev.placarFora }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    } @else if (simulando() && minutoAtual() > 0) {
+      <div class="no-events card">
+        <p>Nenhum gol até agora...</p>
+      </div>
+    }
+
+  </div>
+</div>
