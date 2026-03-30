@@ -38,6 +38,17 @@
   - Program.cs already has `AddControllers()` and `MapControllers()` — no changes needed there
 ---
 
+## 2026-03-30 - US-004
+- Created `MatchDto` and `StandingDto` in `BrasFoot.API/DTOs/MatchDto.cs`
+- Created `MatchesController` with endpoints: GET /api/matches, GET /api/matches/{id}, GET /api/matches/round/{rodada}
+- Created `StandingsController` with endpoint: GET /api/standings (sorted by Pontos, SaldoGols, GolsPro, Nome)
+- **Learnings for future iterations:**
+  - Standings ordering: Pontos → SaldoGols → GolsPro → Nome (alphabetical tiebreaker)
+  - `Posicao` must be assigned after ordering (LINQ index before ordering is useless)
+  - Match navigation properties are `TimeCasa`/`TimeFora` (Portuguese), not `HomeTeam`/`AwayTeam`
+  - `_db.Matches` DbSet available in AppDbContext; includes `TimeCasaId`/`TimeForaId` FK columns
+---
+
 # Ralph Progress Log
 Started: Mon Mar 30 09:38:39 PDT 2026
 ---

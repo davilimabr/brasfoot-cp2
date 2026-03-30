@@ -24,7 +24,7 @@
       "id": "US-004",
       "title": "API REST — Endpoints de Partidas e Classificação",
       "priority": 4,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-005",
