@@ -13,10 +13,6 @@ RUN dotnet publish BrasFoot.API/BrasFoot.API.csproj -c Release -o /app/publish
 FROM mcr.microsoft.com/dotnet/aspnet:9.0
 WORKDIR /app
 COPY --from=build /app/publish .
-# Install EF tools for migration on startup
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS final
-WORKDIR /app
-COPY --from=build /app/publish .
 EXPOSE 5000
 ENV ASPNETCORE_URLS=http://+:5000
 ENTRYPOINT ["dotnet", "BrasFoot.API.dll"]
