@@ -8,6 +8,8 @@
 - SignalR CORS requires `.AllowCredentials()` alongside `AllowAnyHeader/Method`
 - EF Core migrations must be created manually (3 files: InitialCreate.cs, InitialCreate.Designer.cs, AppDbContextModelSnapshot.cs); timestamp format: YYYYMMDDHHmmss
 - DbSeeder.cs in Infrastructure/Data guards with `db.Teams.Any()` check; saves players in batch before specs (IDs needed)
+- SignalR hub at `/hubs/match`; client calls `SimularPartida(matchId)`, receives `EventoPartida` and `PartidaFinalizada` events
+- MatchHub placed in `BrasFoot.API/Hubs/`; inject AppDbContext directly (same pattern as controllers)
 
 ---
 
@@ -62,4 +64,19 @@ Started: Mon Mar 30 09:38:39 PDT 2026
   - Angular build output path is `dist/front/browser/` (Angular 21 with esbuild)
   - Domain entities created early (US-001) since AppDbContext needs them to compile
   - prd.json created from tasks/prd-brasfoot-refactor.md since it didn't exist yet
+---
+
+## 2026-03-30 - US-005
+- Created `BrasFoot.API/Hubs/MatchHub.cs` with `SimularPartida(int matchId)` method
+- Simulation runs 90 "minutes" (50ms delay each), broadcasts `EventoPartida` for each goal
+- Goal probability = `(attack - opponentDefense + 100) / 1600` per minute (~3–6 goals/match)
+- Scorers chosen from ATA/MEI players (fallback to all starters); `PlayerSpec.Gols` incremented
+- After simulation: updates `Match.GolsTimeCasa/GolsTimeFora`, both teams' `TeamStats` (Pontos, Vitorias, Empates, Derrotas, GolsPro, GolsContra, PartidasJogadas)
+- Updated `Program.cs`: added `using BrasFoot.API.Hubs;`, uncommented `app.MapHub<MatchHub>("/hubs/match");`
+- Files changed: `brasfoot-web/back/BrasFoot.API/Hubs/MatchHub.cs` (new), `brasfoot-web/back/BrasFoot.API/Program.cs`
+- **Learnings for future iterations:**
+  - SignalR Hub placed in `BrasFoot.API/Hubs/` directory; inject AppDbContext via constructor (same as controllers)
+  - Hub client events: `EventoPartida` {Minuto, Tipo, Time, Jogador, PlacarCasa, PlacarFora}, `PartidaFinalizada` {MatchId, GolsTimeCasa, GolsTimeFora, NomeTimeCasa, NomeTimeFora}, `ErroSimulacao` (string)
+  - `Team.Stats` and `Player.Spec` are nullable (`TeamStats?`, `PlayerSpec?`); use `!` null-forgiving operator after verified Include loads
+  - CORS with `.AllowCredentials()` was already configured for SignalR — no changes needed there
 ---

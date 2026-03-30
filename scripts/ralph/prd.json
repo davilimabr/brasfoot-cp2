@@ -30,7 +30,7 @@
       "id": "US-005",
       "title": "Hub SignalR — Simulação em Tempo Real",
       "priority": 5,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-006",
