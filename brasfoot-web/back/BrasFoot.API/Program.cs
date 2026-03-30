@@ -1,3 +1,4 @@
+using BrasFoot.API.Hubs;
 using BrasFoot.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -53,7 +54,6 @@ app.UseCors();
 app.UseAuthorization();
 app.MapControllers();
 
-// SignalR hub placeholder (will be mapped in US-005)
-// app.MapHub<MatchHub>("/hubs/match");
+app.MapHub<MatchHub>("/hubs/match");
 
 app.Run();
