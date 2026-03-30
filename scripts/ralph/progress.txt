@@ -1,0 +1,25 @@
+## Codebase Patterns
+- Angular CLI 21 available via `npx @angular/cli` (no dotnet CLI in environment)
+- .NET project files created manually (no dotnet CLI); solution structure: Domain → Infrastructure → API
+- Angular build output: `dist/front/browser/` (Angular 21 esbuild output path)
+- proxy.conf.json must be set in angular.json `serve.options.proxyConfig` (not via CLI flag)
+- Docker: use `mcr.microsoft.com/dotnet/sdk:9.0` for build, `aspnet:9.0` for runtime
+- AppDbContext uses `db.Database.Migrate()` in Program.cs for auto-migration on startup
+- SignalR CORS requires `.AllowCredentials()` alongside `AllowAnyHeader/Method`
+
+---
+
+# Ralph Progress Log
+Started: Mon Mar 30 09:38:39 PDT 2026
+---
+
+## 2026-03-30 - US-001
+- Created `brasfoot-web/` folder structure with Angular 21 SPA in `front/` and .NET 9 solution in `back/`
+- Files changed: brasfoot-web/docker-compose.yml, brasfoot-web/front/* (Angular project), brasfoot-web/back/* (.NET projects + entities), scripts/ralph/prd.json
+- **Learnings for future iterations:**
+  - `dotnet` CLI is not available — all .NET project files must be created manually
+  - Angular CLI is available via `npx @angular/cli` (version 21, not 18 — functionally equivalent for this project)
+  - Angular build output path is `dist/front/browser/` (Angular 21 with esbuild)
+  - Domain entities created early (US-001) since AppDbContext needs them to compile
+  - prd.json created from tasks/prd-brasfoot-refactor.md since it didn't exist yet
+---

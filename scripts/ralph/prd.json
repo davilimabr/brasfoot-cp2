@@ -6,7 +6,7 @@
       "id": "US-001",
       "title": "Setup da Infraestrutura do Projeto",
       "priority": 1,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-002",
