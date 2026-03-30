@@ -1,0 +1,112 @@
+<div class="page-container">
+  <div class="field-bg"></div>
+
+  <div class="content">
+    <header class="page-header">
+      <button class="btn-back" (click)="goBack()">← Voltar ao Menu</button>
+      <div class="header-title">
+        <span class="header-icon">🏆</span>
+        <span>Classificação &amp; Histórico</span>
+      </div>
+    </header>
+
+    @if (loading()) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Carregando dados...</p>
+      </div>
+    } @else if (error()) {
+      <div class="error-message card">
+        <p>{{ error() }}</p>
+      </div>
+    } @else {
+      <!-- Tabs -->
+      <div class="tabs">
+        <button
+          class="tab-btn"
+          [class.active]="activeTab() === 'classificacao'"
+          (click)="setTab('classificacao')"
+        >Classificação</button>
+        <button
+          class="tab-btn"
+          [class.active]="activeTab() === 'historico'"
+          (click)="setTab('historico')"
+        >Histórico de Partidas</button>
+      </div>
+
+      <!-- Standings Table -->
+      @if (activeTab() === 'classificacao') {
+        <div class="card table-card">
+          @if (standings().length === 0) {
+            <p class="empty-msg">Nenhuma classificação disponível.</p>
+          } @else {
+            <div class="table-wrapper">
+              <table class="standings-table">
+                <thead>
+                  <tr>
+                    <th class="col-pos">#</th>
+                    <th class="col-team">Time</th>
+                    <th title="Pontos">PTS</th>
+                    <th title="Partidas Jogadas">PJ</th>
+                    <th title="Vitórias">V</th>
+                    <th title="Empates">E</th>
+                    <th title="Derrotas">D</th>
+                    <th title="Gols Pró">GP</th>
+                    <th title="Gols Contra">GC</th>
+                    <th title="Saldo de Gols">SG</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (s of standings(); track s.teamId) {
+                    <tr [class.top3]="s.posicao <= 3">
+                      <td class="col-pos">
+                        <span class="pos-badge" [class.gold]="s.posicao === 1" [class.silver]="s.posicao === 2" [class.bronze]="s.posicao === 3">
+                          {{ s.posicao }}
+                        </span>
+                      </td>
+                      <td class="col-team">{{ s.nome }}</td>
+                      <td class="col-pts">{{ s.pontos }}</td>
+                      <td>{{ s.partidasJogadas }}</td>
+                      <td class="col-v">{{ s.vitorias }}</td>
+                      <td>{{ s.empates }}</td>
+                      <td class="col-d">{{ s.derrotas }}</td>
+                      <td>{{ s.golsPro }}</td>
+                      <td>{{ s.golsContra }}</td>
+                      <td [class.positive]="s.saldoGols > 0" [class.negative]="s.saldoGols < 0">
+                        {{ s.saldoGols > 0 ? '+' + s.saldoGols : s.saldoGols }}
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Match History -->
+      @if (activeTab() === 'historico') {
+        <div class="card">
+          @if (matches().length === 0) {
+            <p class="empty-msg">Nenhuma partida disputada ainda.</p>
+          } @else {
+            <div class="matches-list">
+              @for (m of matches(); track m.id) {
+                <div class="match-row">
+                  <span class="rodada-badge">R{{ m.rodada }}</span>
+                  <div class="match-teams">
+                    <span class="team-name" [class.winner]="m.golsTimeCasa > m.golsTimeFora">{{ m.timeCasaNome }}</span>
+                    <div class="match-score">
+                      <span class="score">{{ m.golsTimeCasa }} – {{ m.golsTimeFora }}</span>
+                    </div>
+                    <span class="team-name away" [class.winner]="m.golsTimeFora > m.golsTimeCasa">{{ m.timeForaNome }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>

@@ -54,4 +54,8 @@ export class MenuComponent implements OnInit {
       queryParams: { tecnico: this.nomeTecnico().trim() }
     });
   }
+
+  goToClassificacao(): void {
+    this.router.navigate(['/classificacao']);
+  }
 }

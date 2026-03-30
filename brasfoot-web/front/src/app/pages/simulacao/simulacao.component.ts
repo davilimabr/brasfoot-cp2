@@ -104,4 +104,8 @@ export class SimulacaoComponent implements OnInit, OnDestroy {
   goBack(): void {
     this.router.navigate(['/']);
   }
+
+  goToClassificacao(): void {
+    this.router.navigate(['/classificacao']);
+  }
 }

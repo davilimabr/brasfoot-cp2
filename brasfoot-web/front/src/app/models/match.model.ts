@@ -9,3 +9,17 @@ export interface MatchDto {
   golsTimeFora: number;
   dataHora: string;
 }
+
+export interface StandingDto {
+  posicao: number;
+  teamId: number;
+  nome: string;
+  pontos: number;
+  partidasJogadas: number;
+  vitorias: number;
+  empates: number;
+  derrotas: number;
+  golsPro: number;
+  golsContra: number;
+  saldoGols: number;
+}
