@@ -36,7 +36,7 @@
       "id": "US-006",
       "title": "Tela de Menu Inicial (Seleção de Time)",
       "priority": 6,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-007",

@@ -3,6 +3,10 @@
 - .NET project files created manually (no dotnet CLI); solution structure: Domain → Infrastructure → API
 - Angular build output: `dist/front/browser/` (Angular 21 esbuild output path)
 - proxy.conf.json must be set in angular.json `serve.options.proxyConfig` (not via CLI flag)
+- Angular standalone components: use `standalone: true` + `imports: []` array; no NgModule needed
+- Routes use `loadComponent` with dynamic import for lazy loading (e.g. `() => import('./pages/menu/menu.component').then(m => m.MenuComponent)`)
+- `provideHttpClient()` must be added to `appConfig.providers` in `app.config.ts` for HTTP to work
+- Angular 21 control flow: use `@if`, `@for (x of list; track x.id)` syntax (not *ngIf/*ngFor directives)
 - Docker: use `mcr.microsoft.com/dotnet/sdk:9.0` for build, `aspnet:9.0` for runtime
 - AppDbContext uses `db.Database.Migrate()` in Program.cs for auto-migration on startup; seeder called right after
 - SignalR CORS requires `.AllowCredentials()` alongside `AllowAnyHeader/Method`
@@ -79,4 +83,24 @@ Started: Mon Mar 30 09:38:39 PDT 2026
   - Hub client events: `EventoPartida` {Minuto, Tipo, Time, Jogador, PlacarCasa, PlacarFora}, `PartidaFinalizada` {MatchId, GolsTimeCasa, GolsTimeFora, NomeTimeCasa, NomeTimeFora}, `ErroSimulacao` (string)
   - `Team.Stats` and `Player.Spec` are nullable (`TeamStats?`, `PlayerSpec?`); use `!` null-forgiving operator after verified Include loads
   - CORS with `.AllowCredentials()` was already configured for SignalR — no changes needed there
+---
+
+## 2026-03-30 - US-006
+- Created `src/app/models/team.model.ts` with `TeamDto` interface
+- Created `src/app/services/team.service.ts` with `getTeams()` calling `GET /api/teams`
+- Created `src/app/pages/menu/` (MenuComponent): team dropdown, coach name input, "Novo Jogo" button
+- Updated `app.routes.ts`: default route `/` loads MenuComponent lazily; wildcard redirects to `/`
+- Updated `app.config.ts`: added `provideHttpClient()` to providers
+- Updated `app.html`: replaced placeholder with `<router-outlet />`
+- Updated `styles.scss`: global dark theme (#0d1117 background, white text, Inter font)
+- Design: dark sports theme with CSS football field background, green/gold palette
+- Navigation on submit: `router.navigate(['/pre-jogo', teamId], { queryParams: { tecnico } })`
+- Build verified with `npx @angular/cli build --configuration development` (success, lazy chunk generated)
+- Files changed: `app.config.ts`, `app.html`, `app.routes.ts`, `app.ts`, `styles.scss`, `models/team.model.ts`, `services/team.service.ts`, `pages/menu/*`
+- **Learnings for future iterations:**
+  - `provideHttpClient()` must be in `app.config.ts` providers or HTTP calls will fail at runtime
+  - Lazy-loaded routes via `loadComponent` produce separate chunks in build output (confirmed by `menu-component` lazy chunk)
+  - Angular 21 uses new control flow syntax: `@if`, `@for (x of list; track x.id)` — no need to import CommonModule for these
+  - CommonModule still needed if using async pipe or other directives; FormsModule needed for `(ngSubmit)` on forms
+  - Build output is `dist/front/` (not `dist/front/browser/`) for development builds
 ---
