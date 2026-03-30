@@ -12,7 +12,7 @@
       "id": "US-002",
       "title": "Modelagem com Entity Framework Core e Migration Inicial",
       "priority": 2,
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-003",

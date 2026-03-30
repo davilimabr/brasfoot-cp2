@@ -4,9 +4,25 @@
 - Angular build output: `dist/front/browser/` (Angular 21 esbuild output path)
 - proxy.conf.json must be set in angular.json `serve.options.proxyConfig` (not via CLI flag)
 - Docker: use `mcr.microsoft.com/dotnet/sdk:9.0` for build, `aspnet:9.0` for runtime
-- AppDbContext uses `db.Database.Migrate()` in Program.cs for auto-migration on startup
+- AppDbContext uses `db.Database.Migrate()` in Program.cs for auto-migration on startup; seeder called right after
 - SignalR CORS requires `.AllowCredentials()` alongside `AllowAnyHeader/Method`
+- EF Core migrations must be created manually (3 files: InitialCreate.cs, InitialCreate.Designer.cs, AppDbContextModelSnapshot.cs); timestamp format: YYYYMMDDHHmmss
+- DbSeeder.cs in Infrastructure/Data guards with `db.Teams.Any()` check; saves players in batch before specs (IDs needed)
 
+---
+
+## 2026-03-30 - US-002
+- Created EF Core 9.0 migration files manually (dotnet CLI not available)
+- Created `BrasFoot.Infrastructure/Migrations/InitialCreate.cs` with `Up()`/`Down()` creating all 5 tables: Teams, Matches, Players, TeamStats, PlayerSpecs
+- Created `BrasFoot.Infrastructure/Migrations/InitialCreate.Designer.cs` with `[Migration("20260330000001_InitialCreate")]` attribute and `BuildTargetModel`
+- Created `BrasFoot.Infrastructure/Migrations/AppDbContextModelSnapshot.cs` with full model snapshot
+- Created `BrasFoot.Infrastructure/Data/DbSeeder.cs` seeding 8 Brazilian teams (Flamengo, Santos, Palmeiras, Corinthians, São Paulo, Grêmio, Vasco, Botafogo) with 16 players each (11 starters + 5 reserves), initial TeamStats (all zeros)
+- Updated `Program.cs` to call `DbSeeder.SeedAsync(db)` after `db.Database.Migrate()`
+- **Learnings for future iterations:**
+  - Migration files require 3 separate files: the migration class, the Designer file (with `[Migration]` attribute), and the model snapshot
+  - Designer file `BuildTargetModel` and snapshot `BuildModel` must be identical in content
+  - Seeder must save Players in a separate SaveChangesAsync call before creating PlayerSpecs (needs Player IDs)
+  - `SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder)` and `SqlServerPropertyBuilderExtensions.UseIdentityColumn(...)` are required in EF Core 9 model descriptions for SQL Server identity columns
 ---
 
 # Ralph Progress Log
